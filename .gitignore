@@ -1,0 +1,56 @@
+# See https://help.github.com/articles/ignoring-files for more about ignoring files.
+
+# Ignore bundler config.
+/.bundle
+
+# Ignore all environment files.
+/.env*
+
+# Ignore all logfiles and tempfiles.
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+
+# Ignore pidfiles, but keep the directory.
+/tmp/pids/*
+!/tmp/pids/
+!/tmp/pids/.keep
+
+# Ignore storage (uploaded files in development and any SQLite databases).
+/storage/*
+!/storage/.keep
+/tmp/storage/*
+!/tmp/storage/
+!/tmp/storage/.keep
+
+# Ignore compiled public assets (generated files).
+/public/assets
+
+# Ignore key files for decrypting credentials and more.
+/config/*.key
+
+# Ignore compiled asset builds (generated files).
+/app/assets/builds/*
+!/app/assets/builds/.keep
+
+# Ignore node_modules (dependencies installed via npm/yarn).
+node_modules/
+
+# Ignore vendored gems (dependencies installed via bundler).
+vendor/
+
+# Ignore IDE and editor files.
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Ignore OS files.
+.DS_Store
+Thumbs.db
+
+# Ignore database files.
+*.sqlite3
+*.sqlite3-*

@@ -5,7 +5,7 @@
 <% content_for :description, "Explore comprehensive dental services at MMDC Chennai - General Dentistry, Root Canal, Orthodontics, Dental Implants, Cosmetic Dentistry & more. Expert specialists, affordable care." %>
 
 <!-- ========== HERO SECTION ========== -->
-<section class="hero-gradient min-h-[450px] flex items-center pt-28 sm:pt-36 lg:pt-40 pb-16 relative overflow-hidden">
+<section class="hero-gradient py-16 relative overflow-hidden" style="padding-top: 140px;">
   <div class="absolute top-20 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
   <div class="absolute bottom-0 left-0 w-80 h-80 bg-soft-blue rounded-full blur-3xl"></div>
 
@@ -45,110 +45,391 @@
   </div>
 </section>
 
-<!-- ========== FEATURED SERVICES ========== -->
+<!-- ========== SERVICES WITH FILTERS ========== -->
 <section class="section bg-white">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
     <div class="text-center mb-12 scroll-animate">
       <span class="inline-block px-4 py-1 bg-soft-blue text-accent text-sm font-semibold rounded-full mb-4">
-        Most Popular
+        Complete Dental Solutions
       </span>
-      <h2 class="section-heading">Featured Services</h2>
-      <p class="section-subheading mx-auto">
-        Our most sought-after treatments, delivered by experienced specialists.
-      </p>
-    </div>
-
-    <!-- Featured Cards - Larger, More Prominent -->
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-      <% featured_slugs = ["root-canal", "dental-implants", "orthodontics"] %>
-      <% @services.select { |s| featured_slugs.include?(s[:slug]) }.each_with_index do |service, index| %>
-        <a href="<%= service_path(service[:slug]) %>" class="group scroll-animate" style="animation-delay: <%= index * 0.1 %>s;">
-          <div class="card p-0 overflow-hidden h-full hover:shadow-lg transition-all duration-300">
-            <!-- Gradient Header with Icon -->
-            <div class="p-6 relative overflow-hidden min-h-[180px] flex flex-col justify-between" style="background: linear-gradient(135deg, #142E52 0%, #1e40af 100%);">
-              <div class="absolute top-0 right-0 w-32 h-32 rounded-full blur-2xl" style="background: rgba(0, 238, 171, 0.1);"></div>
-
-              <!-- Icon Box -->
-              <div class="relative z-10">
-                <div class="backdrop-blur-sm rounded-2xl flex items-center justify-center mb-4 border border-white/30 group-hover:border-accent/50 transition-colors" style="width: 56px; height: 56px; background: rgba(255,255,255,0.2);">
-                  <svg style="width: 28px; height: 28px;" class="text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="<%= service[:icon_path] %>"/>
-                  </svg>
-                </div>
-
-                <!-- Title and Description -->
-                <h3 class="text-xl font-bold text-white mb-2"><%= service[:title] %></h3>
-                <p class="text-gray-200 text-sm line-clamp-2"><%= service[:short_description] %></p>
-              </div>
-            </div>
-
-            <!-- Content -->
-            <div class="p-6">
-              <p class="text-text-secondary text-sm mb-4 line-clamp-3"><%= service[:full_description] %></p>
-
-              <div class="flex items-center justify-between">
-                <span class="text-accent font-semibold text-sm group-hover:underline">Learn More</span>
-                <div class="w-8 h-8 bg-accent/10 rounded-full flex items-center justify-center group-hover:bg-accent group-hover:text-white transition-all">
-                  <svg class="w-4 h-4 text-accent group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-                  </svg>
-                </div>
-              </div>
-            </div>
-          </div>
-        </a>
-      <% end %>
-    </div>
-  </div>
-</section>
-
-<!-- ========== ALL SERVICES GRID ========== -->
-<section class="section bg-warm-white">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-12 scroll-animate">
-      <h2 class="section-heading">Complete Dental Solutions</h2>
+      <h2 class="section-heading">Our Services</h2>
       <p class="section-subheading mx-auto">
         From preventive care to smile transformations, we offer all services under one roof.
       </p>
     </div>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-      <% @services.each_with_index do |service, index| %>
-        <a href="<%= service_path(service[:slug]) %>" class="card p-0 overflow-hidden group hover:shadow-medium transition-all duration-300 scroll-animate h-full flex flex-col" style="animation-delay: <%= index * 0.05 %>s;">
-          <!-- Image Container -->
-          <div class="relative overflow-hidden aspect-video">
-            <div class="absolute inset-0 bg-gradient-to-br from-soft-blue to-blue-100"></div>
+    <!-- Category Filter Tabs -->
+    <div class="flex flex-wrap justify-center gap-3 mb-12 scroll-animate">
+      <button data-filter="all" class="filter-btn active bg-accent text-white px-6 py-2.5 rounded-full font-semibold text-sm transition-all duration-300 hover:shadow-card">
+        All Services
+      </button>
+      <button data-filter="preventive" class="filter-btn px-6 py-2.5 rounded-full font-semibold text-sm border-2 border-gray-300 text-text-primary transition-all duration-300 hover:border-accent hover:text-accent">
+        Preventive Care
+      </button>
+      <button data-filter="restorative" class="filter-btn px-6 py-2.5 rounded-full font-semibold text-sm border-2 border-gray-300 text-text-primary transition-all duration-300 hover:border-accent hover:text-accent">
+        Restorative
+      </button>
+      <button data-filter="cosmetic" class="filter-btn px-6 py-2.5 rounded-full font-semibold text-sm border-2 border-gray-300 text-text-primary transition-all duration-300 hover:border-accent hover:text-accent">
+        Cosmetic
+      </button>
+      <button data-filter="surgical" class="filter-btn px-6 py-2.5 rounded-full font-semibold text-sm border-2 border-gray-300 text-text-primary transition-all duration-300 hover:border-accent hover:text-accent">
+        Surgical
+      </button>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Service 1: General Dentistry (Preventive) -->
+      <a href="<%= service_path('general-dentistry') %>"
+         data-category="preventive"
+         class="service-card group scroll-animate">
+        <div class="card p-0 overflow-hidden h-full border border-gray-200 shadow-card hover:shadow-lg transition-all duration-300">
+          <!-- Image Container with Overlay -->
+          <div class="relative overflow-hidden aspect-video bg-gradient-to-br from-soft-blue to-blue-100">
             <img
-              src="https://placehold.co/400x250/e8f4fd/142E52?text=<%= ERB::Util.url_encode(service[:title]) %>&font=montserrat"
-              alt="<%= service[:title] %>"
-              class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=400&h=300&fit=crop"
+              alt="General Dentistry"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
               loading="lazy">
 
-            <!-- Icon Overlay -->
-            <div class="absolute inset-0 z-20 flex items-center justify-center">
-              <div class="rounded-2xl flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform duration-300" style="width: 64px; height: 64px; background: white; border: 3px solid rgba(0, 238, 171, 0.5);">
-                <svg style="width: 32px; height: 32px;" class="<%= service[:icon_color] %>" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="<%= service[:icon_path] %>"/>
-                </svg>
-              </div>
+            <!-- Overlay -->
+            <div class="absolute inset-0 bg-navy/20 group-hover:bg-navy/40 transition-colors duration-300 z-10"></div>
+
+            <!-- Category Badge -->
+            <div class="absolute rounded-full shadow-md" style="top: 16px; left: 16px; z-index: 20; background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); padding: 6px 12px;">
+              <span class="text-xs font-bold" style="color: #142E52;">Preventive</span>
+            </div>
+
+            <!-- Icon Badge -->
+            <div class="absolute rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-125 transition-all duration-300 opacity-0 group-hover:opacity-100" style="bottom: 16px; right: 16px; width: 48px; height: 48px; z-index: 20; background-color: white;">
+              <svg style="width: 24px; height: 24px;" class="text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
             </div>
           </div>
 
           <!-- Content -->
-          <div class="p-5 flex flex-col flex-grow">
-            <h3 class="font-bold text-navy mb-2 text-base group-hover:text-accent transition-colors"><%= service[:title] %></h3>
-            <p class="text-sm text-text-secondary mb-4 line-clamp-2 flex-grow"><%= service[:short_description] %></p>
+          <div class="p-6 flex flex-col flex-grow">
+            <h3 class="font-bold text-navy text-lg mb-2 group-hover:text-accent transition-colors">General Dentistry</h3>
+            <p class="text-sm text-text-secondary mb-4 line-clamp-2 flex-grow">Comprehensive oral care and preventive treatments</p>
 
-            <!-- Link -->
-            <span class="inline-flex items-center text-accent font-semibold text-sm group-hover:gap-2 transition-all">
+            <!-- Learn More Link -->
+            <span class="inline-flex items-center text-accent font-semibold text-sm group-hover:gap-2 transition-all mt-2">
               Learn More
               <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
               </svg>
             </span>
           </div>
-        </a>
-      <% end %>
+        </div>
+      </a>
+
+      <!-- Service 2: Root Canal (Restorative) -->
+      <a href="<%= service_path('root-canal') %>"
+         data-category="restorative"
+         class="service-card group scroll-animate">
+        <div class="card p-0 overflow-hidden h-full border border-gray-200 shadow-card hover:shadow-lg transition-all duration-300">
+          <div class="relative overflow-hidden aspect-video bg-gradient-to-br from-soft-blue to-blue-100">
+            <img
+              src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=400&h=300&fit=crop"
+              alt="Root Canal Treatment"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+              loading="lazy">
+            <div class="absolute inset-0 bg-navy/20 group-hover:bg-navy/40 transition-colors duration-300 z-10"></div>
+            <div class="absolute rounded-full shadow-md" style="top: 16px; left: 16px; z-index: 20; background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); padding: 6px 12px;">
+              <span class="text-xs font-bold" style="color: #142E52;">Restorative</span>
+            </div>
+            <div class="absolute rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-125 transition-all duration-300 opacity-0 group-hover:opacity-100" style="bottom: 16px; right: 16px; width: 48px; height: 48px; z-index: 20; background-color: white;">
+              <svg style="width: 24px; height: 24px;" class="text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <h3 class="font-bold text-navy text-lg mb-2 group-hover:text-accent transition-colors">Root Canal Treatment</h3>
+            <p class="text-sm text-text-secondary mb-4 line-clamp-2 flex-grow">Painless endodontic care to save your natural teeth</p>
+            <span class="inline-flex items-center text-accent font-semibold text-sm group-hover:gap-2 transition-all mt-2">
+              Learn More
+              <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Service 3: Orthodontics (Cosmetic) -->
+      <a href="<%= service_path('orthodontics') %>"
+         data-category="cosmetic"
+         class="service-card group scroll-animate">
+        <div class="card p-0 overflow-hidden h-full border border-gray-200 shadow-card hover:shadow-lg transition-all duration-300">
+          <div class="relative overflow-hidden aspect-video bg-gradient-to-br from-soft-blue to-blue-100">
+            <img
+              src="https://images.unsplash.com/photo-1606265752439-1f18756aa5fc?w=400&h=300&fit=crop"
+              alt="Orthodontics"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+              loading="lazy">
+            <div class="absolute inset-0 bg-navy/20 group-hover:bg-navy/40 transition-colors duration-300 z-10"></div>
+            <div class="absolute rounded-full shadow-md" style="top: 16px; left: 16px; z-index: 20; background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); padding: 6px 12px;">
+              <span class="text-xs font-bold" style="color: #142E52;">Cosmetic</span>
+            </div>
+            <div class="absolute rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-125 transition-all duration-300 opacity-0 group-hover:opacity-100" style="bottom: 16px; right: 16px; width: 48px; height: 48px; z-index: 20; background-color: white;">
+              <svg style="width: 24px; height: 24px;" class="text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <h3 class="font-bold text-navy text-lg mb-2 group-hover:text-accent transition-colors">Orthodontics</h3>
+            <p class="text-sm text-text-secondary mb-4 line-clamp-2 flex-grow">Braces and clear aligners for perfectly aligned smiles</p>
+            <span class="inline-flex items-center text-accent font-semibold text-sm group-hover:gap-2 transition-all mt-2">
+              Learn More
+              <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Service 4: Dental Implants (Surgical) -->
+      <a href="<%= service_path('dental-implants') %>"
+         data-category="surgical"
+         class="service-card group scroll-animate">
+        <div class="card p-0 overflow-hidden h-full border border-gray-200 shadow-card hover:shadow-lg transition-all duration-300">
+          <div class="relative overflow-hidden aspect-video bg-gradient-to-br from-soft-blue to-blue-100">
+            <img
+              src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=400&h=300&fit=crop"
+              alt="Dental Implants"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+              loading="lazy">
+            <div class="absolute inset-0 bg-navy/20 group-hover:bg-navy/40 transition-colors duration-300 z-10"></div>
+            <div class="absolute rounded-full shadow-md" style="top: 16px; left: 16px; z-index: 20; background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); padding: 6px 12px;">
+              <span class="text-xs font-bold" style="color: #142E52;">Surgical</span>
+            </div>
+            <div class="absolute rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-125 transition-all duration-300 opacity-0 group-hover:opacity-100" style="bottom: 16px; right: 16px; width: 48px; height: 48px; z-index: 20; background-color: white;">
+              <svg style="width: 24px; height: 24px;" class="text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <h3 class="font-bold text-navy text-lg mb-2 group-hover:text-accent transition-colors">Dental Implants</h3>
+            <p class="text-sm text-text-secondary mb-4 line-clamp-2 flex-grow">Permanent tooth replacement that looks and feels natural</p>
+            <span class="inline-flex items-center text-accent font-semibold text-sm group-hover:gap-2 transition-all mt-2">
+              Learn More
+              <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Service 5: Cosmetic Dentistry (Cosmetic) -->
+      <a href="<%= service_path('cosmetic-dentistry') %>"
+         data-category="cosmetic"
+         class="service-card group scroll-animate">
+        <div class="card p-0 overflow-hidden h-full border border-gray-200 shadow-card hover:shadow-lg transition-all duration-300">
+          <div class="relative overflow-hidden aspect-video bg-gradient-to-br from-soft-blue to-blue-100">
+            <img
+              src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=400&h=300&fit=crop"
+              alt="Cosmetic Dentistry"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+              loading="lazy">
+            <div class="absolute inset-0 bg-navy/20 group-hover:bg-navy/40 transition-colors duration-300 z-10"></div>
+            <div class="absolute rounded-full shadow-md" style="top: 16px; left: 16px; z-index: 20; background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); padding: 6px 12px;">
+              <span class="text-xs font-bold" style="color: #142E52;">Cosmetic</span>
+            </div>
+            <div class="absolute rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-125 transition-all duration-300 opacity-0 group-hover:opacity-100" style="bottom: 16px; right: 16px; width: 48px; height: 48px; z-index: 20; background-color: white;">
+              <svg style="width: 24px; height: 24px;" class="text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <h3 class="font-bold text-navy text-lg mb-2 group-hover:text-accent transition-colors">Cosmetic Dentistry</h3>
+            <p class="text-sm text-text-secondary mb-4 line-clamp-2 flex-grow">Smile makeovers that transform your appearance</p>
+            <span class="inline-flex items-center text-accent font-semibold text-sm group-hover:gap-2 transition-all mt-2">
+              Learn More
+              <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Service 6: Pediatric Dentistry (Preventive) -->
+      <a href="<%= service_path('pediatric-dentistry') %>"
+         data-category="preventive"
+         class="service-card group scroll-animate">
+        <div class="card p-0 overflow-hidden h-full border border-gray-200 shadow-card hover:shadow-lg transition-all duration-300">
+          <div class="relative overflow-hidden aspect-video bg-gradient-to-br from-soft-blue to-blue-100">
+            <img
+              src="https://images.unsplash.com/photo-1588776814546-daab30f310ce?w=400&h=300&fit=crop"
+              alt="Pediatric Dentistry"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+              loading="lazy">
+            <div class="absolute inset-0 bg-navy/20 group-hover:bg-navy/40 transition-colors duration-300 z-10"></div>
+            <div class="absolute rounded-full shadow-md" style="top: 16px; left: 16px; z-index: 20; background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); padding: 6px 12px;">
+              <span class="text-xs font-bold" style="color: #142E52;">Preventive</span>
+            </div>
+            <div class="absolute rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-125 transition-all duration-300 opacity-0 group-hover:opacity-100" style="bottom: 16px; right: 16px; width: 48px; height: 48px; z-index: 20; background-color: white;">
+              <svg style="width: 24px; height: 24px;" class="text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <h3 class="font-bold text-navy text-lg mb-2 group-hover:text-accent transition-colors">Pediatric Dentistry</h3>
+            <p class="text-sm text-text-secondary mb-4 line-clamp-2 flex-grow">Gentle, fun dental care designed for children</p>
+            <span class="inline-flex items-center text-accent font-semibold text-sm group-hover:gap-2 transition-all mt-2">
+              Learn More
+              <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Service 7: Periodontics (Restorative) -->
+      <a href="<%= service_path('periodontics') %>"
+         data-category="restorative"
+         class="service-card group scroll-animate">
+        <div class="card p-0 overflow-hidden h-full border border-gray-200 shadow-card hover:shadow-lg transition-all duration-300">
+          <div class="relative overflow-hidden aspect-video bg-gradient-to-br from-soft-blue to-blue-100">
+            <img
+              src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=400&h=300&fit=crop"
+              alt="Periodontics"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+              loading="lazy">
+            <div class="absolute inset-0 bg-navy/20 group-hover:bg-navy/40 transition-colors duration-300 z-10"></div>
+            <div class="absolute rounded-full shadow-md" style="top: 16px; left: 16px; z-index: 20; background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); padding: 6px 12px;">
+              <span class="text-xs font-bold" style="color: #142E52;">Restorative</span>
+            </div>
+            <div class="absolute rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-125 transition-all duration-300 opacity-0 group-hover:opacity-100" style="bottom: 16px; right: 16px; width: 48px; height: 48px; z-index: 20; background-color: white;">
+              <svg style="width: 24px; height: 24px;" class="text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <h3 class="font-bold text-navy text-lg mb-2 group-hover:text-accent transition-colors">Periodontics</h3>
+            <p class="text-sm text-text-secondary mb-4 line-clamp-2 flex-grow">Expert gum disease treatment and prevention</p>
+            <span class="inline-flex items-center text-accent font-semibold text-sm group-hover:gap-2 transition-all mt-2">
+              Learn More
+              <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Service 8: Oral Surgery (Surgical) -->
+      <a href="<%= service_path('oral-surgery') %>"
+         data-category="surgical"
+         class="service-card group scroll-animate">
+        <div class="card p-0 overflow-hidden h-full border border-gray-200 shadow-card hover:shadow-lg transition-all duration-300">
+          <div class="relative overflow-hidden aspect-video bg-gradient-to-br from-soft-blue to-blue-100">
+            <img
+              src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=400&h=300&fit=crop"
+              alt="Oral Surgery"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+              loading="lazy">
+            <div class="absolute inset-0 bg-navy/20 group-hover:bg-navy/40 transition-colors duration-300 z-10"></div>
+            <div class="absolute rounded-full shadow-md" style="top: 16px; left: 16px; z-index: 20; background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); padding: 6px 12px;">
+              <span class="text-xs font-bold" style="color: #142E52;">Surgical</span>
+            </div>
+            <div class="absolute rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-125 transition-all duration-300 opacity-0 group-hover:opacity-100" style="bottom: 16px; right: 16px; width: 48px; height: 48px; z-index: 20; background-color: white;">
+              <svg style="width: 24px; height: 24px;" class="text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <h3 class="font-bold text-navy text-lg mb-2 group-hover:text-accent transition-colors">Oral Surgery</h3>
+            <p class="text-sm text-text-secondary mb-4 line-clamp-2 flex-grow">Expert surgical care with minimal discomfort</p>
+            <span class="inline-flex items-center text-accent font-semibold text-sm group-hover:gap-2 transition-all mt-2">
+              Learn More
+              <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Service 9: Prosthodontics (Restorative) -->
+      <a href="<%= service_path('prosthodontics') %>"
+         data-category="restorative"
+         class="service-card group scroll-animate">
+        <div class="card p-0 overflow-hidden h-full border border-gray-200 shadow-card hover:shadow-lg transition-all duration-300">
+          <div class="relative overflow-hidden aspect-video bg-gradient-to-br from-soft-blue to-blue-100">
+            <img
+              src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=400&h=300&fit=crop"
+              alt="Prosthodontics"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+              loading="lazy">
+            <div class="absolute inset-0 bg-navy/20 group-hover:bg-navy/40 transition-colors duration-300 z-10"></div>
+            <div class="absolute rounded-full shadow-md" style="top: 16px; left: 16px; z-index: 20; background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); padding: 6px 12px;">
+              <span class="text-xs font-bold" style="color: #142E52;">Restorative</span>
+            </div>
+            <div class="absolute rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-125 transition-all duration-300 opacity-0 group-hover:opacity-100" style="bottom: 16px; right: 16px; width: 48px; height: 48px; z-index: 20; background-color: white;">
+              <svg style="width: 24px; height: 24px;" class="text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <h3 class="font-bold text-navy text-lg mb-2 group-hover:text-accent transition-colors">Prosthodontics</h3>
+            <p class="text-sm text-text-secondary mb-4 line-clamp-2 flex-grow">Crowns, bridges, and dentures for restored function</p>
+            <span class="inline-flex items-center text-accent font-semibold text-sm group-hover:gap-2 transition-all mt-2">
+              Learn More
+              <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Service 10: Laser Dentistry (Surgical) -->
+      <a href="<%= service_path('laser-dentistry') %>"
+         data-category="surgical"
+         class="service-card group scroll-animate">
+        <div class="card p-0 overflow-hidden h-full border border-gray-200 shadow-card hover:shadow-lg transition-all duration-300">
+          <div class="relative overflow-hidden aspect-video bg-gradient-to-br from-soft-blue to-blue-100">
+            <img
+              src="https://images.unsplash.com/photo-1516549655169-df83a0774514?w=400&h=300&fit=crop"
+              alt="Laser Dentistry"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+              loading="lazy">
+            <div class="absolute inset-0 bg-navy/20 group-hover:bg-navy/40 transition-colors duration-300 z-10"></div>
+            <div class="absolute rounded-full shadow-md" style="top: 16px; left: 16px; z-index: 20; background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); padding: 6px 12px;">
+              <span class="text-xs font-bold" style="color: #142E52;">Surgical</span>
+            </div>
+            <div class="absolute rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-125 transition-all duration-300 opacity-0 group-hover:opacity-100" style="bottom: 16px; right: 16px; width: 48px; height: 48px; z-index: 20; background-color: white;">
+              <svg style="width: 24px; height: 24px;" class="text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+              </svg>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <h3 class="font-bold text-navy text-lg mb-2 group-hover:text-accent transition-colors">Laser Dentistry</h3>
+            <p class="text-sm text-text-secondary mb-4 line-clamp-2 flex-grow">Advanced, minimally invasive laser treatments</p>
+            <span class="inline-flex items-center text-accent font-semibold text-sm group-hover:gap-2 transition-all mt-2">
+              Learn More
+              <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </span>
+          </div>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -262,7 +543,7 @@
 </section>
 
 <!-- ========== TRUST BADGES ========== -->
-<section class="py-12 bg-soft-blue/30">
+<section class="py-16 lg:py-20 bg-soft-blue/30">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16">
       <!-- IDA Member -->
@@ -418,3 +699,58 @@
     </div>
   </div>
 </section>
+
+<!-- ========== FILTER SCRIPT ========== -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const filterBtns = document.querySelectorAll('[data-filter]');
+    const serviceCards = document.querySelectorAll('[data-category]');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Remove active state from all buttons
+        filterBtns.forEach(b => {
+          b.classList.remove('active', 'bg-accent', 'text-white', 'border-accent');
+          b.classList.add('border-gray-300', 'text-text-primary');
+        });
+
+        // Add active state to clicked button
+        btn.classList.add('active', 'bg-accent', 'text-white');
+        btn.classList.remove('border-gray-300', 'text-text-primary');
+
+        const filter = btn.dataset.filter;
+
+        // Filter and animate cards
+        serviceCards.forEach(card => {
+          const cardParent = card.closest('.service-card');
+          if (filter === 'all' || card.dataset.category === filter) {
+            cardParent.style.display = 'block';
+            cardParent.style.opacity = '0';
+            cardParent.style.animation = 'none';
+
+            // Trigger reflow
+            void cardParent.offsetWidth;
+
+            // Apply fade-in animation
+            cardParent.style.animation = 'fadeIn 0.5s ease-in forwards';
+          } else {
+            cardParent.style.display = 'none';
+          }
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>

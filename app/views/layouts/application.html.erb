@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- SEO Meta Tags -->
+    <title><%= content_for(:title) || "MMDC - Madras Multi-speciality Dental Care | Best Dentist in Pallikaranai, Chennai" %></title>
+    <meta name="description" content="<%= content_for(:description) || 'MMDC offers gentle, pain-free dental care in Pallikaranai, Chennai. Expert specialists for root canal, implants, braces, cosmetic dentistry. 35+ 5-star reviews. Call +91 915 044 6837' %>">
+    <meta name="keywords" content="dentist pallikaranai, dental clinic chennai, root canal chennai, dental implants, painless dentistry, best dentist near me">
+    <meta name="author" content="MMDC - Madras Multi-speciality Dental Care">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://madrasdental.com">
+    <meta property="og:title" content="<%= content_for(:title) || 'MMDC - Best Dental Clinic in Pallikaranai, Chennai' %>">
+    <meta property="og:description" content="<%= content_for(:description) || 'Gentle, pain-free dental care by expert specialists. Root canal, implants, braces & more.' %>">
+    <meta property="og:image" content="/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://madrasdental.com<%= request.path %>">
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+
+    <!-- Stylesheets -->
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+
+    <!-- Schema.org Markup for Local Business -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Dentist",
+      "name": "MMDC - Madras Multi-speciality Dental Care",
+      "image": "https://madrasdental.com/images/clinic.jpg",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "No.65, S. Kolathur Main Road, Narayanapuram",
+        "addressLocality": "Pallikaranai",
+        "addressRegion": "Chennai",
+        "postalCode": "600100",
+        "addressCountry": "IN"
+      },
+      "telephone": "+91-915-044-6837",
+      "url": "https://madrasdental.com",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "09:00",
+          "closes": "13:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "17:00",
+          "closes": "21:00"
+        }
+      ],
+      "priceRange": "$$",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5",
+        "reviewCount": "35"
+      }
+    }
+    </script>
+  </head>
+
+  <body class="antialiased">
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Loading Animation -->
+    <div id="loader" class="loader" data-controller="loader">
+      <div class="loader-logo">
+        <img src="https://static.wixstatic.com/media/bf67f6_3408d9e72f2640c5a44865fa722d1be4~mv2.png/v1/crop/x_118,y_262,w_2310,h_985/fill/w_280,h_120,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/MMDC%20logo-14.png"
+             alt="MMDC"
+             class="h-20 w-auto">
+      </div>
+    </div>
+
+    <!-- Header -->
+    <%= render 'shared/header' %>
+
+    <!-- Main Content -->
+    <main id="main-content">
+      <%= yield %>
+    </main>
+
+    <!-- Footer -->
+    <%= render 'shared/footer' %>
+
+    <!-- Floating Action Buttons -->
+    <%= render 'shared/floating_buttons' %>
+
+    <!-- Cookie Consent Banner -->
+    <%= render 'shared/cookie_consent' %>
+
+    <!-- Mobile Menu -->
+    <%= render 'shared/mobile_menu' %>
+  </body>
+</html>

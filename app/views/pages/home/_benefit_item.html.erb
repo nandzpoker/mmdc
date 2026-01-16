@@ -1,0 +1,14 @@
+<%# Benefit Item Partial %>
+<%# Params: icon_bg, icon_color, icon_path, title, description %>
+
+<div class="flex gap-4">
+  <div class="w-12 h-12 <%= icon_bg %> rounded-xl flex items-center justify-center flex-shrink-0">
+    <svg class="w-6 h-6 <%= icon_color %>" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="<%= icon_path %>"/>
+    </svg>
+  </div>
+  <div>
+    <h3 class="font-semibold text-navy mb-1"><%= title %></h3>
+    <p class="text-sm text-text-secondary"><%= description %></p>
+  </div>
+</div>

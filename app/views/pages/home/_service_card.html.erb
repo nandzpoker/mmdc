@@ -1,0 +1,12 @@
+<%# Service Card Partial %>
+<%# Params: icon_bg, icon_color, icon_path, title, description, link, delay %>
+
+<a href="<%= link %>" class="service-card scroll-animate group" style="animation-delay: <%= delay %>;">
+  <div class="service-icon <%= icon_bg %> rounded-2xl flex items-center justify-center">
+    <svg class="w-8 h-8 <%= icon_color %>" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="<%= icon_path %>"/>
+    </svg>
+  </div>
+  <h3 class="font-semibold text-navy mb-2"><%= title %></h3>
+  <p class="text-sm text-text-secondary"><%= description %></p>
+</a>
