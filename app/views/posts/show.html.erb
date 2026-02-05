@@ -1,0 +1,491 @@
+<%# Blog Post Show Page - MMDC - Mobile-First Redesign with Sidebar %>
+
+<!-- ========== ARTICLE HERO ========== -->
+<section class="bg-gradient-to-b from-soft-blue via-warm-white to-warm-white pt-24 pb-6 sm:pt-32 sm:pb-10 lg:pt-36 lg:pb-12 relative overflow-hidden">
+  <!-- Decorative -->
+  <div class="absolute top-10 right-0 w-64 h-64 sm:w-96 sm:h-96 bg-teal/5 rounded-full blur-3xl"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <!-- Breadcrumb -->
+    <nav class="mb-4 sm:mb-6">
+      <ol class="flex items-center gap-2 text-sm text-text-muted">
+        <li>
+          <a href="/" class="hover:text-teal transition-colors">Home</a>
+        </li>
+        <li>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </li>
+        <li>
+          <a href="<%= posts_path %>" class="hover:text-teal transition-colors">Blog</a>
+        </li>
+        <li>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </li>
+        <li class="text-navy font-medium truncate max-w-[150px] sm:max-w-none">
+          <%= @post ? @post[:title].truncate(30) : "Article" %>
+        </li>
+      </ol>
+    </nav>
+
+    <% if @post %>
+      <!-- Category Badge -->
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-teal/10 text-teal text-sm font-semibold rounded-full mb-4">
+        <%= @post[:category] %>
+      </span>
+
+      <!-- Title -->
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy mb-4 sm:mb-6 leading-tight max-w-4xl">
+        <%= @post[:title] %>
+      </h1>
+
+      <!-- Article Meta -->
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6 text-sm text-text-secondary">
+        <!-- Author -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 bg-navy rounded-full flex items-center justify-center text-white font-bold text-sm">
+            SP
+          </div>
+          <div>
+            <p class="font-semibold text-navy">Dr. Sangeetha Priya</p>
+            <p class="text-xs text-text-muted">MDS - Oral Pathologist</p>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <span class="hidden sm:block w-px h-8 bg-gray-200"></span>
+
+        <!-- Date -->
+        <div class="flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+          </svg>
+          <%= @post[:date] %>
+        </div>
+
+        <!-- Read Time -->
+        <div class="flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <%= @post[:read_time] || "5 min" %> read
+        </div>
+      </div>
+    <% else %>
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-navy mb-4">
+        Article Not Found
+      </h1>
+    <% end %>
+  </div>
+</section>
+
+<% if @post %>
+<!-- ========== FEATURED IMAGE ========== -->
+<section class="pb-6 sm:pb-10 bg-warm-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl rounded-xl sm:rounded-2xl overflow-hidden shadow-card">
+      <img src="<%= @post[:image].start_with?('http') ? @post[:image] : image_path(@post[:image]) %>"
+           alt="<%= @post[:title] %>"
+           class="w-full aspect-video object-cover"
+           loading="eager">
+    </div>
+  </div>
+</section>
+
+<!-- ========== ARTICLE CONTENT WITH SIDEBAR ========== -->
+<section class="py-8 sm:py-12 bg-warm-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="lg:flex lg:gap-8">
+      <!-- Main Content (70%) -->
+      <div class="lg:w-[70%]">
+        <article>
+          <!-- Article Body -->
+          <div class="bg-white rounded-2xl p-6 sm:p-8 lg:p-10 shadow-card prose prose-lg max-w-none prose-headings:text-navy prose-headings:font-bold prose-p:text-text-secondary prose-p:leading-relaxed prose-a:text-teal prose-a:no-underline hover:prose-a:underline prose-strong:text-navy prose-ul:text-text-secondary prose-ol:text-text-secondary">
+
+            <p class="text-lg sm:text-xl text-text-secondary leading-relaxed mb-6 !mt-0">
+              <%= @post[:excerpt] %>
+            </p>
+
+            <h2>Understanding Your Dental Health</h2>
+
+            <p>
+              Taking care of your teeth and gums is essential for your overall health. Regular dental check-ups, proper brushing techniques, and a balanced diet all contribute to maintaining a healthy smile.
+            </p>
+
+            <p>
+              At MMDC, we believe in preventive care and patient education. Our team of specialists is dedicated to helping you understand your dental health and providing personalized treatment plans.
+            </p>
+
+            <h2>Key Points to Remember</h2>
+
+            <ul>
+              <li>Brush your teeth twice daily with fluoride toothpaste</li>
+              <li>Floss at least once a day to remove plaque between teeth</li>
+              <li>Visit your dentist every 6 months for regular check-ups</li>
+              <li>Limit sugary foods and drinks</li>
+              <li>Do not ignore dental pain or sensitivity</li>
+            </ul>
+
+            <h2>When to See a Dentist</h2>
+
+            <p>
+              If you experience any of the following symptoms, it is important to schedule an appointment with your dentist:
+            </p>
+
+            <ol>
+              <li>Persistent tooth pain or sensitivity</li>
+              <li>Bleeding or swollen gums</li>
+              <li>Bad breath that will not go away</li>
+              <li>Loose teeth or changes in bite</li>
+              <li>Mouth sores that do not heal</li>
+            </ol>
+
+            <blockquote class="bg-teal-light/30 border-l-4 border-teal p-4 sm:p-6 rounded-r-xl my-6 not-prose">
+              <p class="text-navy font-medium italic mb-2">
+                "Prevention is always better than cure. Regular dental visits can help catch problems early when they are easier and less expensive to treat."
+              </p>
+              <cite class="text-sm text-text-muted not-italic">- Dr. Sangeetha Priya, MMDC</cite>
+            </blockquote>
+
+            <h2>Conclusion</h2>
+
+            <p>
+              Your dental health is an important part of your overall well-being. By following good oral hygiene practices and visiting your dentist regularly, you can maintain a healthy smile for life.
+            </p>
+
+            <p>
+              If you have any questions or concerns about your dental health, our team at MMDC is here to help. Contact us today to schedule your appointment.
+            </p>
+          </div>
+
+          <% if @post[:related_services].present? %>
+          <!-- Related Services - Internal Links for SEO -->
+          <div class="bg-gradient-to-r from-soft-blue to-teal-light/30 rounded-2xl p-6 sm:p-8 shadow-card mt-6">
+            <h3 class="text-lg font-bold text-navy mb-4 flex items-center gap-2">
+              <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+              </svg>
+              Related Services at MMDC
+            </h3>
+            <p class="text-sm text-text-secondary mb-4">Learn more about our treatments related to this topic:</p>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <% @post[:related_services].each do |service| %>
+                <a href="<%= service_path(service[:slug]) %>"
+                   class="flex items-start gap-3 p-4 bg-white rounded-xl hover:shadow-md transition-all group">
+                  <div class="w-10 h-10 bg-teal/10 rounded-lg flex items-center justify-center flex-shrink-0 group-hover:bg-teal/20 transition-colors">
+                    <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-navy group-hover:text-teal transition-colors"><%= service[:title] %></h4>
+                    <p class="text-xs text-text-muted mt-1"><%= service[:context] %></p>
+                  </div>
+                </a>
+              <% end %>
+            </div>
+          </div>
+          <% end %>
+
+          <!-- Share Section -->
+          <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-card mt-6">
+            <h3 class="text-lg font-bold text-navy mb-4">Share this article</h3>
+            <div class="flex flex-wrap gap-3">
+              <a href="https://wa.me/?text=<%= CGI.escape(@post[:title] + ' - Read more at MMDC') %>"
+                 target="_blank"
+                 class="inline-flex items-center gap-2 px-4 py-2.5 bg-whatsapp text-white rounded-lg font-medium text-sm hover:opacity-90 transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+                WhatsApp
+              </a>
+              <a href="https://twitter.com/intent/tweet?text=<%= CGI.escape(@post[:title]) %>"
+                 target="_blank"
+                 class="inline-flex items-center gap-2 px-4 py-2.5 bg-gray-800 text-white rounded-lg font-medium text-sm hover:bg-gray-700 transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+                Twitter
+              </a>
+              <a href="https://www.facebook.com/sharer/sharer.php?quote=<%= CGI.escape(@post[:title]) %>"
+                 target="_blank"
+                 class="inline-flex items-center gap-2 px-4 py-2.5 bg-navy text-white rounded-lg font-medium text-sm hover:bg-navy-dark transition-colors">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+                Facebook
+              </a>
+              <button onclick="navigator.clipboard.writeText(window.location.href); this.innerHTML = '<svg class=\'w-4 h-4\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M5 13l4 4L19 7\'/></svg> Copied!'; setTimeout(() => this.innerHTML = '<svg class=\'w-4 h-4\' fill=\'none\' stroke=\'currentColor\' viewBox=\'0 0 24 24\'><path stroke-linecap=\'round\' stroke-linejoin=\'round\' stroke-width=\'2\' d=\'M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z\'/></svg> Copy Link', 2000)"
+                      class="inline-flex items-center gap-2 px-4 py-2.5 bg-gray-100 text-navy rounded-lg font-medium text-sm hover:bg-gray-200 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+                Copy Link
+              </button>
+            </div>
+          </div>
+
+          <!-- Author Box -->
+          <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-card mt-6">
+            <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 items-center sm:items-start text-center sm:text-left">
+              <div class="w-20 h-20 sm:w-24 sm:h-24 bg-gradient-to-br from-navy to-navy-dark rounded-full flex items-center justify-center text-white font-bold text-2xl flex-shrink-0">
+                SP
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-navy mb-1">Dr. Sangeetha Priya</h3>
+                <p class="text-teal font-medium text-sm mb-3">MDS - Oral Pathologist | Founder, MMDC</p>
+                <p class="text-text-secondary text-sm leading-relaxed">
+                  Dr. Sangeetha Priya is the founder and chief dentist at MMDC. With expertise in oral pathology, she is passionate about patient education and preventive dental care. She regularly shares insights to help patients maintain optimal oral health.
+                </p>
+                <a href="/about" class="inline-flex items-center gap-1 mt-3 text-teal font-semibold text-sm hover:underline">
+                  Learn more about Dr. Sangeetha
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Sidebar (30%) - Hidden on mobile -->
+      <div class="hidden lg:block lg:w-[30%]">
+        <div class="sticky top-28">
+          <!-- Table of Contents Card -->
+          <div class="bg-white rounded-2xl p-5 shadow-card mb-6">
+            <h3 class="text-lg font-bold text-navy mb-4 flex items-center gap-2">
+              <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/>
+              </svg>
+              In This Article
+            </h3>
+            <nav class="space-y-1 text-sm">
+              <a href="#" class="block py-2 px-3 rounded-lg text-text-secondary hover:bg-teal-light hover:text-teal transition-colors">
+                Understanding Your Dental Health
+              </a>
+              <a href="#" class="block py-2 px-3 rounded-lg text-text-secondary hover:bg-teal-light hover:text-teal transition-colors">
+                Key Points to Remember
+              </a>
+              <a href="#" class="block py-2 px-3 rounded-lg text-text-secondary hover:bg-teal-light hover:text-teal transition-colors">
+                When to See a Dentist
+              </a>
+              <a href="#" class="block py-2 px-3 rounded-lg text-text-secondary hover:bg-teal-light hover:text-teal transition-colors">
+                Conclusion
+              </a>
+            </nav>
+          </div>
+
+          <!-- Book Appointment CTA -->
+          <div class="bg-gradient-to-br from-teal to-teal-dark rounded-2xl p-5 text-white mb-6">
+            <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold mb-2">Need Dental Care?</h3>
+            <p class="text-white/80 text-sm mb-4">Book an appointment with our specialists today.</p>
+            <a href="/book" class="block w-full py-3 bg-white text-teal font-semibold rounded-xl text-center hover:bg-gray-100 transition-colors">
+              Book Appointment
+            </a>
+          </div>
+
+          <!-- Blog Sidebar -->
+          <%= render 'shared/blog_sidebar' %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== RELATED POSTS ========== -->
+<section class="py-10 sm:py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between mb-6 sm:mb-8">
+      <h2 class="text-xl sm:text-2xl font-bold text-navy">Related Articles</h2>
+      <a href="<%= posts_path %>" class="text-teal font-semibold text-sm hover:underline hidden sm:inline-flex items-center gap-1">
+        View All
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="grid gap-5 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- Related Post 1 -->
+      <a href="<%= post_path('healthy-gums-tips') %>" class="group">
+        <article class="bg-warm-white rounded-xl sm:rounded-2xl overflow-hidden shadow-card hover:shadow-medium hover:-translate-y-1 transition-all duration-300 h-full flex flex-col">
+          <div class="aspect-video overflow-hidden bg-gray-100 relative">
+            <img src="<%= image_path('blog/diabetes-dental.png') %>"
+                 alt="Maintaining healthy gums"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                 loading="lazy">
+            <span class="absolute top-3 left-3 px-2.5 py-1 bg-red-50 text-red-600 text-xs font-semibold rounded-full">
+              Periodontics
+            </span>
+          </div>
+          <div class="p-4 sm:p-5 flex flex-col flex-grow">
+            <h3 class="text-base sm:text-lg font-bold text-navy mb-2 line-clamp-2 group-hover:text-teal transition-colors">
+              5 Tips for Maintaining Healthy Gums
+            </h3>
+            <p class="text-text-secondary text-sm line-clamp-2 flex-grow">
+              Healthy gums are the foundation of a healthy smile. Discover essential tips to keep your gums strong.
+            </p>
+            <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
+              <span class="text-xs text-text-muted flex items-center gap-1">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                5 min read
+              </span>
+              <span class="text-teal font-semibold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+                Read
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article>
+      </a>
+
+      <!-- Related Post 2 -->
+      <a href="<%= post_path('root-canal-guide') %>" class="group">
+        <article class="bg-warm-white rounded-xl sm:rounded-2xl overflow-hidden shadow-card hover:shadow-medium hover:-translate-y-1 transition-all duration-300 h-full flex flex-col">
+          <div class="aspect-video overflow-hidden bg-gray-100 relative">
+            <img src="<%= image_path('blog/elderly-dental.png') %>"
+                 alt="Root canal treatment"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                 loading="lazy">
+            <span class="absolute top-3 left-3 px-2.5 py-1 bg-teal-light text-teal text-xs font-semibold rounded-full">
+              Endodontics
+            </span>
+          </div>
+          <div class="p-4 sm:p-5 flex flex-col flex-grow">
+            <h3 class="text-base sm:text-lg font-bold text-navy mb-2 line-clamp-2 group-hover:text-teal transition-colors">
+              Understanding Root Canal Treatment
+            </h3>
+            <p class="text-text-secondary text-sm line-clamp-2 flex-grow">
+              Root canal therapy saves millions of teeth every year. Learn what to expect from the procedure.
+            </p>
+            <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
+              <span class="text-xs text-text-muted flex items-center gap-1">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                6 min read
+              </span>
+              <span class="text-teal font-semibold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+                Read
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article>
+      </a>
+
+      <!-- Related Post 3 -->
+      <a href="<%= post_path('kids-first-visit') %>" class="group sm:col-span-2 lg:col-span-1">
+        <article class="bg-warm-white rounded-xl sm:rounded-2xl overflow-hidden shadow-card hover:shadow-medium hover:-translate-y-1 transition-all duration-300 h-full flex flex-col">
+          <div class="aspect-video overflow-hidden bg-gray-100 relative">
+            <img src="<%= image_path('blog/pregnant-oral-care.png') %>"
+                 alt="Child's first dental visit"
+                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                 loading="lazy">
+            <span class="absolute top-3 left-3 px-2.5 py-1 bg-yellow-50 text-yellow-600 text-xs font-semibold rounded-full">
+              Pediatric
+            </span>
+          </div>
+          <div class="p-4 sm:p-5 flex flex-col flex-grow">
+            <h3 class="text-base sm:text-lg font-bold text-navy mb-2 line-clamp-2 group-hover:text-teal transition-colors">
+              Children's First Dental Visit Guide
+            </h3>
+            <p class="text-text-secondary text-sm line-clamp-2 flex-grow">
+              Preparing your child for their first dental visit sets the tone for lifelong dental health.
+            </p>
+            <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
+              <span class="text-xs text-text-muted flex items-center gap-1">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                4 min read
+              </span>
+              <span class="text-teal font-semibold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+                Read
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article>
+      </a>
+    </div>
+
+    <!-- View All Link - Mobile -->
+    <div class="text-center mt-8 sm:hidden">
+      <a href="<%= posts_path %>" class="inline-flex items-center gap-2 text-teal font-semibold hover:gap-3 transition-all">
+        View All Articles
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA SECTION ========== -->
+<section class="py-10 sm:py-16 bg-gradient-to-br from-navy to-navy-dark relative overflow-hidden">
+  <!-- Decorative -->
+  <div class="absolute top-0 right-0 w-64 h-64 bg-teal/10 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/5 rounded-full blur-2xl"></div>
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-4">
+      Ready to Take Care of Your Smile?
+    </h2>
+    <p class="text-gray-300 mb-8 max-w-xl mx-auto">
+      Book an appointment with our specialists and experience gentle, expert dental care at MMDC.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <%= render 'shared/whatsapp_button', size: :lg, text: "Book via WhatsApp", class: "px-8 shadow-lg transform hover:scale-105" %>
+      <a href="/book"
+         class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl transition-all border border-white/20">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+        Book Online
+      </a>
+    </div>
+
+    <p class="mt-6 text-gray-400 text-sm">
+      Mon-Sat: 9AM-1PM, 5PM-9PM | Call: +91 915 044 6837
+    </p>
+  </div>
+</section>
+
+<% else %>
+<!-- Article Not Found -->
+<section class="py-16 sm:py-24 bg-warm-white">
+  <div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+      <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+    </div>
+    <h2 class="text-2xl font-bold text-navy mb-4">Article Not Found</h2>
+    <p class="text-text-secondary mb-8">
+      The article you're looking for doesn't exist or may have been moved.
+    </p>
+    <a href="<%= posts_path %>" class="btn btn-primary px-8 py-4">
+      Browse All Articles
+    </a>
+  </div>
+</section>
+<% end %>

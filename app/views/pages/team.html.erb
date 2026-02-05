@@ -1,20 +1,187 @@
-<%# Team Page - MMDC %>
+<%# Team Page - MMDC - Mobile First Redesign %>
 
-<!-- ========== HERO SECTION ========== -->
-<section class="hero-gradient min-h-[400px] flex items-center pt-28 sm:pt-36 lg:pt-40 pb-16 relative overflow-hidden">
-  <div class="absolute top-20 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
-  <div class="absolute bottom-0 left-0 w-80 h-80 bg-soft-blue rounded-full blur-3xl"></div>
+<% content_for :title, "Our Dentists | 7 Specialist Doctors in Pallikaranai Chennai | MMDC Team" %>
+<% content_for :description, "Meet 7 expert dentists at MMDC Pallikaranai: endodontist, orthodontist, implantologist, periodontist & more. 25+ years combined experience. Book with your preferred specialist!" %>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <div class="text-center animate-fade-in-up">
-      <span class="inline-block px-4 py-1 bg-white text-accent text-sm font-medium rounded-full mb-6 shadow-card">
-        7+ Specialists
+<%# Schema: Breadcrumb + Person schema for all doctors %>
+<% content_for :head do %>
+  <%= render 'shared/schema_breadcrumb', breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Our Team' }
+  ] %>
+
+  <%# ItemList Schema for Doctor Directory - Helps Google understand team structure %>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "MMDC Dental Team",
+    "description": "Meet our team of 7 specialist dentists at MMDC Pallikaranai, Chennai",
+    "numberOfItems": 7,
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "Person",
+          "@id": "https://madrasdental.com/team#dr-sangeetha",
+          "name": "Dr. Sangeetha Priya P",
+          "jobTitle": "Lead Dentist & Oral Pathologist",
+          "description": "Founder of MMDC with MDS in Oral & Maxillofacial Pathology and advanced root canal training. Known for gentle, pain-free dentistry.",
+          "image": "https://madrasdental.com/images/team/dr-sangeetha-priya.jpg",
+          "worksFor": {
+            "@type": "Dentist",
+            "@id": "https://madrasdental.com/#dentist",
+            "name": "MMDC - Madras Multi-speciality Dental Care"
+          },
+          "medicalSpecialty": "Oral Pathology",
+          "knowsAbout": ["Root Canal Therapy", "Oral Pathology", "Preventive Dentistry", "General Dentistry", "Patient Education"],
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Tamil Nadu Dr. M.G.R. Medical University"
+          }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "Person",
+          "@id": "https://madrasdental.com/team#dr-mahesh",
+          "name": "Dr. Mahesh",
+          "jobTitle": "Oral Surgeon",
+          "description": "MDS Oral Surgeon specializing in surgical extractions, wisdom teeth removal, and complex oral surgeries.",
+          "image": "https://madrasdental.com/images/team/dr-mahesh.jpg",
+          "worksFor": {
+            "@type": "Dentist",
+            "@id": "https://madrasdental.com/#dentist",
+            "name": "MMDC - Madras Multi-speciality Dental Care"
+          },
+          "medicalSpecialty": "Oral Surgery",
+          "knowsAbout": ["Wisdom Tooth Extraction", "Surgical Extractions", "Oral Surgery", "Impacted Teeth Removal", "Bone Grafting"]
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "Person",
+          "@id": "https://madrasdental.com/team#dr-sundaram",
+          "name": "Dr. Sundaram",
+          "jobTitle": "Implantologist",
+          "description": "BDS, MS Implantologist with European training, expert in dental implants and tooth replacement solutions.",
+          "image": "https://madrasdental.com/images/team/dr-sundaram.jpg",
+          "worksFor": {
+            "@type": "Dentist",
+            "@id": "https://madrasdental.com/#dentist",
+            "name": "MMDC - Madras Multi-speciality Dental Care"
+          },
+          "medicalSpecialty": "Implant Dentistry",
+          "knowsAbout": ["Dental Implants", "Full Mouth Rehabilitation", "All-on-4 Implants", "Implant-Supported Dentures", "Bone Grafting"]
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "item": {
+          "@type": "Person",
+          "@id": "https://madrasdental.com/team#dr-rajkumar",
+          "name": "Dr. Rajkumar",
+          "jobTitle": "Periodontist",
+          "description": "MDS Periodontist specializing in gum health, gum surgery, and periodontal treatments.",
+          "image": "https://madrasdental.com/images/team/dr-rajkumar.jpg",
+          "worksFor": {
+            "@type": "Dentist",
+            "@id": "https://madrasdental.com/#dentist",
+            "name": "MMDC - Madras Multi-speciality Dental Care"
+          },
+          "medicalSpecialty": "Periodontics",
+          "knowsAbout": ["Gum Disease Treatment", "Gum Surgery", "Laser Gum Treatment", "Scaling and Root Planing", "Periodontal Maintenance"]
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "item": {
+          "@type": "Person",
+          "@id": "https://madrasdental.com/team#dr-subhiksha",
+          "name": "Dr. Subhiksha",
+          "jobTitle": "Orthodontist",
+          "description": "MDS Orthodontist expert in braces, clear aligners, and teeth straightening treatments for all ages.",
+          "image": "https://madrasdental.com/images/team/dr-subhiksha.jpg",
+          "worksFor": {
+            "@type": "Dentist",
+            "@id": "https://madrasdental.com/#dentist",
+            "name": "MMDC - Madras Multi-speciality Dental Care"
+          },
+          "medicalSpecialty": "Orthodontics",
+          "knowsAbout": ["Metal Braces", "Ceramic Braces", "Clear Aligners", "Invisalign", "Teeth Straightening", "Bite Correction"]
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "item": {
+          "@type": "Person",
+          "@id": "https://madrasdental.com/team#dr-sadhana",
+          "name": "Dr. Sadhana",
+          "jobTitle": "Prosthodontist",
+          "description": "MDS Prosthodontist specializing in crowns, bridges, dentures, and complete smile makeovers.",
+          "image": "https://madrasdental.com/images/team/dr-sadhana.jpg",
+          "worksFor": {
+            "@type": "Dentist",
+            "@id": "https://madrasdental.com/#dentist",
+            "name": "MMDC - Madras Multi-speciality Dental Care"
+          },
+          "medicalSpecialty": "Prosthodontics",
+          "knowsAbout": ["Dental Crowns", "Dental Bridges", "Complete Dentures", "Partial Dentures", "Smile Makeovers", "Veneers"]
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "item": {
+          "@type": "Person",
+          "@id": "https://madrasdental.com/team#dr-radha",
+          "name": "Dr. Radha",
+          "jobTitle": "Endodontist",
+          "description": "MDS Endodontist expert in root canal treatments, saving natural teeth with painless procedures.",
+          "image": "https://madrasdental.com/images/team/dr-radha.jpg",
+          "worksFor": {
+            "@type": "Dentist",
+            "@id": "https://madrasdental.com/#dentist",
+            "name": "MMDC - Madras Multi-speciality Dental Care"
+          },
+          "medicalSpecialty": "Endodontics",
+          "knowsAbout": ["Root Canal Treatment", "Rotary Endodontics", "Re-Root Canal", "Tooth Pain Relief", "Saving Natural Teeth"]
+        }
+      }
+    ]
+  }
+  </script>
+<% end %>
+
+<!-- ========== MOBILE-FIRST HERO SECTION ========== -->
+<section class="relative overflow-hidden pt-24 pb-10 md:pt-32 md:pb-16 lg:pt-40 lg:pb-20 hero-gradient">
+  <div class="absolute top-20 right-0 w-64 md:w-96 h-64 md:h-96 bg-teal/5 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-0 left-0 w-48 md:w-80 h-48 md:h-80 bg-soft-blue rounded-full blur-3xl"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto">
+      <!-- Badge -->
+      <span class="inline-flex items-center gap-2 px-3 py-1 bg-white text-teal text-sm font-semibold rounded-full mb-4 shadow-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+        </svg>
+        7+ Specialist Doctors
       </span>
-      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-navy mb-6">
-        Meet Your Dental Team
+
+      <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-navy mb-4 leading-tight">
+        Meet Your Caring Dental Team
       </h1>
-      <p class="text-lg sm:text-xl text-text-secondary max-w-2xl mx-auto">
-        Expert specialists dedicated to your smile. Each member of our team brings years of training and a passion for patient care.
+
+      <p class="text-base sm:text-lg md:text-xl text-text-secondary leading-relaxed">
+        Expert specialists dedicated to your smile. Each doctor brings years of training and a genuine passion for patient care.
       </p>
     </div>
   </div>
@@ -23,197 +190,358 @@
 <!-- ========== LEAD DOCTOR SECTION ========== -->
 <section class="section bg-cream">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="bg-white rounded-2xl shadow-lg overflow-hidden scroll-animate">
-      <div class="grid lg:grid-cols-2 gap-0">
+    <div class="bg-white rounded-2xl shadow-medium overflow-hidden">
+      <!-- Mobile: Stack, Desktop: Side by side -->
+      <div class="grid lg:grid-cols-2">
+        <!-- Doctor Photo -->
         <div class="relative">
-          <div class="aspect-square lg:aspect-auto lg:h-full min-h-[400px] lg:min-h-[500px]">
-            <img src="https://static.wixstatic.com/media/bf67f6_efefd32b70bb4c4f9966c0299898191f~mv2.jpg/v1/crop/x_671,y_378,w_1836,h_1836/fill/w_600,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/edited.jpg"
-                 alt="Dr. Sangeetha Priya P - Lead Dentist and Oral Pathologist at MMDC Chennai"
-                 class="w-full h-full object-cover"
-                 loading="lazy">
+          <div class="aspect-square lg:aspect-auto lg:h-full">
+            <%= image_tag "team/dr-sangeetha-priya.jpg",
+                alt: "Dr. Sangeetha Priya P - Lead Dentist and Oral Pathologist at MMDC Chennai",
+                class: "w-full h-full object-cover",
+                loading: "eager" %>
           </div>
-          <div class="absolute top-6 left-6 bg-navy text-white px-4 py-2 rounded-full shadow-lg">
-            <span class="text-sm font-semibold">Founder & Lead Dentist</span>
+          <!-- Badge -->
+          <div class="absolute top-4 left-4 md:top-6 md:left-6 bg-navy text-white px-3 py-1.5 md:px-4 md:py-2 rounded-full shadow-lg">
+            <span class="text-xs md:text-sm font-semibold">Founder & Lead Dentist</span>
           </div>
         </div>
 
-        <div class="p-8 lg:p-12 flex flex-col justify-center">
-          <div class="mb-6">
-            <h2 class="text-2xl lg:text-3xl font-bold text-navy mb-2">Dr. Sangeetha Priya P, MDS</h2>
-            <p class="text-accent font-semibold text-lg">Oral & Maxillofacial Pathologist</p>
-            <p class="text-text-secondary mt-1">Advanced Root Canal Training</p>
+        <!-- Doctor Info -->
+        <div class="p-6 md:p-8 lg:p-10 flex flex-col justify-center">
+          <div class="mb-4 md:mb-6">
+            <h2 class="text-xl md:text-2xl lg:text-3xl font-bold text-navy mb-2">Dr. Sangeetha Priya P</h2>
+            <p class="text-teal font-semibold text-base md:text-lg">MDS - Oral & Maxillofacial Pathologist</p>
+            <p class="text-text-secondary text-sm mt-1">Advanced Root Canal Training</p>
           </div>
 
-          <blockquote class="border-l-4 border-accent pl-4 mb-6 italic text-text-secondary">
-            "Every smile tells a story. My goal is to ensure yours reflects confidence, health, and happiness."
+          <!-- Quote -->
+          <blockquote class="border-l-4 border-teal pl-4 mb-4 md:mb-6">
+            <p class="italic text-text-secondary text-sm md:text-base leading-relaxed">
+              "Every smile tells a story. My goal is to ensure yours reflects confidence, health, and happiness."
+            </p>
           </blockquote>
 
-          <div class="mb-8">
-            <h4 class="font-semibold text-navy mb-3">Areas of Expertise</h4>
-            <div class="grid grid-cols-2 gap-3">
+          <!-- Expertise -->
+          <div class="mb-6">
+            <h4 class="font-semibold text-navy mb-3 text-sm md:text-base">Areas of Expertise</h4>
+            <div class="grid grid-cols-2 gap-2 md:gap-3">
               <div class="flex items-center gap-2">
-                <svg class="w-5 h-5 text-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <svg class="w-4 h-4 md:w-5 md:h-5 text-teal flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
                 </svg>
-                <span class="text-sm text-text-primary">Root Canal Therapy</span>
+                <span class="text-xs md:text-sm text-text-primary">Root Canal Therapy</span>
               </div>
               <div class="flex items-center gap-2">
-                <svg class="w-5 h-5 text-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <svg class="w-4 h-4 md:w-5 md:h-5 text-teal flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
                 </svg>
-                <span class="text-sm text-text-primary">Oral Pathology</span>
+                <span class="text-xs md:text-sm text-text-primary">Oral Pathology</span>
               </div>
               <div class="flex items-center gap-2">
-                <svg class="w-5 h-5 text-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <svg class="w-4 h-4 md:w-5 md:h-5 text-teal flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
                 </svg>
-                <span class="text-sm text-text-primary">Preventive Dentistry</span>
+                <span class="text-xs md:text-sm text-text-primary">Preventive Dentistry</span>
               </div>
               <div class="flex items-center gap-2">
-                <svg class="w-5 h-5 text-accent flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <svg class="w-4 h-4 md:w-5 md:h-5 text-teal flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                   <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
                 </svg>
-                <span class="text-sm text-text-primary">Patient Care</span>
+                <span class="text-xs md:text-sm text-text-primary">Patient Education</span>
               </div>
             </div>
           </div>
 
-          <div class="flex flex-col sm:flex-row gap-4">
-            <a href="https://wa.me/919150446837?text=Hi%20MMDC%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20Dr.%20Sangeetha"
-               target="_blank"
-               class="btn btn-primary px-6 py-3">
-              Book Appointment
-            </a>
-          </div>
+          <!-- CTA -->
+          <a href="https://wa.me/919150446837?text=Hi%20MMDC%2C%20I%20would%20like%20to%20book%20an%20appointment%20with%20Dr.%20Sangeetha%20Priya"
+             target="_blank"
+             class="btn btn-primary w-full sm:w-auto px-6 py-3 text-base">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Book with Dr. Sangeetha
+          </a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ========== SPECIALISTS GRID SECTION ========== -->
+<!-- ========== SPECIALIST TEAM SECTION ========== -->
 <section class="section bg-warm-white">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-12 scroll-animate">
-      <h2 class="section-heading">Our Specialist Team</h2>
-      <p class="section-subheading mx-auto">Each doctor brings specialized expertise to provide you comprehensive care</p>
+    <div class="text-center mb-8 md:mb-12">
+      <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-navy mb-3">Our Specialist Team</h2>
+      <p class="text-text-secondary max-w-xl mx-auto">Each doctor brings specialized expertise to provide you comprehensive care</p>
     </div>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+    <!-- Mobile: Single column, Tablet: 2 columns, Desktop: 3 columns -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+
       <!-- Dr. Mahesh -->
-      <div class="team-card scroll-animate" style="animation-delay: 0s;">
-        <div class="aspect-[3/4] relative overflow-hidden">
-          <img src="https://static.wixstatic.com/media/bf67f6_4cf3f36f8a884bffbec050ae81ec2252~mv2.jpg/v1/crop/x_261,y_194,w_612,h_611/fill/w_300,h_300,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/unnamed_edited.jpg"
-               alt="Dr. Mahesh, MDS - Oral Surgeon at MMDC"
-               class="w-full h-full object-cover"
-               loading="lazy">
-          <div class="absolute bottom-0 left-0 right-0" style="background-color: rgba(255, 255, 255, 0.95); padding: 12px 16px;">
-            <h3 style="font-weight: 700; font-size: 14px; color: #142E52; line-height: 1.25;">Dr. Mahesh, MDS</h3>
-            <p style="font-size: 12px; color: #00EEAB; font-weight: 500; margin-top: 2px;">Oral Surgeon</p>
+      <div class="bg-white rounded-xl shadow-card overflow-hidden hover:shadow-medium transition-all duration-300">
+        <div class="flex sm:flex-col">
+          <!-- Photo - Circular on mobile, square on tablet+ -->
+          <div class="p-4 sm:p-0 flex-shrink-0">
+            <div class="w-20 h-20 sm:w-full sm:h-auto sm:aspect-square">
+              <%= image_tag "team/dr-mahesh.jpg",
+                  alt: "Dr. Mahesh, MDS - Oral Surgeon at MMDC",
+                  class: "w-full h-full object-cover rounded-full sm:rounded-none",
+                  loading: "lazy" %>
+            </div>
+          </div>
+          <!-- Info -->
+          <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center">
+            <h3 class="font-bold text-navy text-base md:text-lg">Dr. Mahesh</h3>
+            <p class="text-teal font-medium text-sm">MDS - Oral Surgeon</p>
+            <p class="text-text-secondary text-xs sm:text-sm mt-1 line-clamp-2 sm:line-clamp-none">Completed post-graduation in Oral and Maxillofacial Surgery and Implantology. Known for his skills and providing painless surgical procedures.</p>
           </div>
         </div>
       </div>
 
       <!-- Dr. Sundaram -->
-      <div class="team-card scroll-animate" style="animation-delay: 0.1s;">
-        <div class="aspect-[3/4] relative overflow-hidden">
-          <img src="https://static.wixstatic.com/media/bf67f6_455f5977b0e340feb86b0c63acc69941~mv2.jpg/v1/crop/x_79,y_49,w_802,h_800/fill/w_300,h_300,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/unnamed%20(5).jpg"
-               alt="Dr. Sundaram, BDS, MS - Implantologist at MMDC"
-               class="w-full h-full object-cover"
-               loading="lazy">
-          <div class="absolute bottom-0 left-0 right-0" style="background-color: rgba(255, 255, 255, 0.95); padding: 12px 16px;">
-            <h3 style="font-weight: 700; font-size: 14px; color: #142E52; line-height: 1.25;">Dr. Sundaram, BDS, MS</h3>
-            <p style="font-size: 12px; color: #00EEAB; font-weight: 500; margin-top: 2px;">Implantologist</p>
+      <div class="bg-white rounded-xl shadow-card overflow-hidden hover:shadow-medium transition-all duration-300">
+        <div class="flex sm:flex-col">
+          <div class="p-4 sm:p-0 flex-shrink-0">
+            <div class="w-20 h-20 sm:w-full sm:h-auto sm:aspect-square">
+              <%= image_tag "team/dr-sundaram.jpg",
+                  alt: "Dr. Sundaram, BDS, MS - Implantologist at MMDC",
+                  class: "w-full h-full object-cover rounded-full sm:rounded-none",
+                  loading: "lazy" %>
+            </div>
+          </div>
+          <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center">
+            <h3 class="font-bold text-navy text-base md:text-lg">Dr. Sundaram</h3>
+            <p class="text-teal font-medium text-sm">BDS, MS - Implantologist</p>
+            <p class="text-text-secondary text-xs sm:text-sm mt-1 line-clamp-2 sm:line-clamp-none">Postgraduate fellowship in Orthopedic Odontology from Europe and MS in Dental Implantology. Highly knowledgeable with a patient-friendly approach.</p>
           </div>
         </div>
       </div>
 
       <!-- Dr. Rajkumar -->
-      <div class="team-card scroll-animate" style="animation-delay: 0.2s;">
-        <div class="aspect-[3/4] relative overflow-hidden">
-          <img src="https://static.wixstatic.com/media/bf67f6_da66d9bddbcf4712bb838265bfd1198f~mv2.jpg/v1/crop/x_47,y_23,w_486,h_487/fill/w_300,h_300,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/unnamed%20(1).jpg"
-               alt="Dr. Rajkumar, MDS - Periodontist at MMDC"
-               class="w-full h-full object-cover"
-               loading="lazy">
-          <div class="absolute bottom-0 left-0 right-0" style="background-color: rgba(255, 255, 255, 0.95); padding: 12px 16px;">
-            <h3 style="font-weight: 700; font-size: 14px; color: #142E52; line-height: 1.25;">Dr. Rajkumar, MDS</h3>
-            <p style="font-size: 12px; color: #00EEAB; font-weight: 500; margin-top: 2px;">Periodontist</p>
+      <div class="bg-white rounded-xl shadow-card overflow-hidden hover:shadow-medium transition-all duration-300">
+        <div class="flex sm:flex-col">
+          <div class="p-4 sm:p-0 flex-shrink-0">
+            <div class="w-20 h-20 sm:w-full sm:h-auto sm:aspect-square">
+              <%= image_tag "team/dr-rajkumar.jpg",
+                  alt: "Dr. Rajkumar, MDS - Periodontist at MMDC",
+                  class: "w-full h-full object-cover rounded-full sm:rounded-none",
+                  loading: "lazy" %>
+            </div>
+          </div>
+          <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center">
+            <h3 class="font-bold text-navy text-base md:text-lg">Dr. Rajkumar</h3>
+            <p class="text-teal font-medium text-sm">MDS - Periodontist</p>
+            <p class="text-text-secondary text-xs sm:text-sm mt-1 line-clamp-2 sm:line-clamp-none">Completed post-graduation in Periodontics. Highly professional and dedicated, known for quality work in periodontology.</p>
           </div>
         </div>
       </div>
 
       <!-- Dr. Subhiksha -->
-      <div class="team-card scroll-animate" style="animation-delay: 0.3s;">
-        <div class="aspect-[3/4] relative overflow-hidden">
-          <img src="https://static.wixstatic.com/media/bf67f6_d752438ab6604e238c21d8221e2e89c9~mv2.jpg/v1/crop/x_0,y_0,w_982,h_982/fill/w_300,h_300,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/unnamed%20(4).jpg"
-               alt="Dr. Subhiksha, MDS - Orthodontist at MMDC"
-               class="w-full h-full object-cover"
-               loading="lazy">
-          <div class="absolute bottom-0 left-0 right-0" style="background-color: rgba(255, 255, 255, 0.95); padding: 12px 16px;">
-            <h3 style="font-weight: 700; font-size: 14px; color: #142E52; line-height: 1.25;">Dr. Subhiksha, MDS</h3>
-            <p style="font-size: 12px; color: #00EEAB; font-weight: 500; margin-top: 2px;">Orthodontist</p>
+      <div class="bg-white rounded-xl shadow-card overflow-hidden hover:shadow-medium transition-all duration-300">
+        <div class="flex sm:flex-col">
+          <div class="p-4 sm:p-0 flex-shrink-0">
+            <div class="w-20 h-20 sm:w-full sm:h-auto sm:aspect-square">
+              <%= image_tag "team/dr-subhiksha.jpg",
+                  alt: "Dr. Subhiksha, MDS - Orthodontist at MMDC",
+                  class: "w-full h-full object-cover rounded-full sm:rounded-none",
+                  loading: "lazy" %>
+            </div>
+          </div>
+          <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center">
+            <h3 class="font-bold text-navy text-base md:text-lg">Dr. Subhiksha</h3>
+            <p class="text-teal font-medium text-sm">MDS - Orthodontist</p>
+            <p class="text-text-secondary text-xs sm:text-sm mt-1 line-clamp-2 sm:line-clamp-none">Post-graduation in Orthodontics & Dentofacial Orthopaedics. Skilled in Braces, Aligners and designing beautiful smiles.</p>
           </div>
         </div>
       </div>
 
       <!-- Dr. Sadhana -->
-      <div class="team-card scroll-animate" style="animation-delay: 0.4s;">
-        <div class="aspect-[3/4] relative overflow-hidden">
-          <img src="https://static.wixstatic.com/media/bf67f6_2d8b6c4d75ec482aa62b83aec2d760b8~mv2.jpg/v1/crop/x_57,y_0,w_573,h_573/fill/w_300,h_300,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/unnamed%20(3).jpg"
-               alt="Dr. Sadhana, MDS - Prosthodontist at MMDC"
-               class="w-full h-full object-cover"
-               loading="lazy">
-          <div class="absolute bottom-0 left-0 right-0" style="background-color: rgba(255, 255, 255, 0.95); padding: 12px 16px;">
-            <h3 style="font-weight: 700; font-size: 14px; color: #142E52; line-height: 1.25;">Dr. Sadhana, MDS</h3>
-            <p style="font-size: 12px; color: #00EEAB; font-weight: 500; margin-top: 2px;">Prosthodontist</p>
+      <div class="bg-white rounded-xl shadow-card overflow-hidden hover:shadow-medium transition-all duration-300">
+        <div class="flex sm:flex-col">
+          <div class="p-4 sm:p-0 flex-shrink-0">
+            <div class="w-20 h-20 sm:w-full sm:h-auto sm:aspect-square">
+              <%= image_tag "team/dr-sadhana.jpg",
+                  alt: "Dr. Sadhana, MDS - Prosthodontist at MMDC",
+                  class: "w-full h-full object-cover rounded-full sm:rounded-none",
+                  loading: "lazy" %>
+            </div>
+          </div>
+          <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center">
+            <h3 class="font-bold text-navy text-base md:text-lg">Dr. Sadhana</h3>
+            <p class="text-teal font-medium text-sm">MDS - Prosthodontist</p>
+            <p class="text-text-secondary text-xs sm:text-sm mt-1 line-clamp-2 sm:line-clamp-none">Post-graduation in Prosthodontics and Crown & Bridge. Specializes in recreating smiles through Crowns, Veneers, and Dentures.</p>
           </div>
         </div>
       </div>
 
       <!-- Dr. Radha -->
-      <div class="team-card scroll-animate" style="animation-delay: 0.5s;">
-        <div class="aspect-[3/4] relative overflow-hidden">
-          <img src="https://static.wixstatic.com/media/7ad2cf_1735047cf1c84064b18179ab3ad72b5c~mv2.jpeg/v1/crop/x_0,y_135,w_3486,h_3485/fill/w_300,h_300,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Radha.jpeg"
-               alt="Dr. Radha, MDS - Endodontist at MMDC"
-               class="w-full h-full object-cover"
-               loading="lazy">
-          <div class="absolute bottom-0 left-0 right-0" style="background-color: rgba(255, 255, 255, 0.95); padding: 12px 16px;">
-            <h3 style="font-weight: 700; font-size: 14px; color: #142E52; line-height: 1.25;">Dr. Radha, MDS</h3>
-            <p style="font-size: 12px; color: #00EEAB; font-weight: 500; margin-top: 2px;">Endodontist</p>
+      <div class="bg-white rounded-xl shadow-card overflow-hidden hover:shadow-medium transition-all duration-300">
+        <div class="flex sm:flex-col">
+          <div class="p-4 sm:p-0 flex-shrink-0">
+            <div class="w-20 h-20 sm:w-full sm:h-auto sm:aspect-square">
+              <%= image_tag "team/dr-radha.jpg",
+                  alt: "Dr. Radha, MDS - Endodontist at MMDC",
+                  class: "w-full h-full object-cover rounded-full sm:rounded-none",
+                  loading: "lazy" %>
+            </div>
+          </div>
+          <div class="flex-1 p-4 sm:p-5 flex flex-col justify-center">
+            <h3 class="font-bold text-navy text-base md:text-lg">Dr. Radha</h3>
+            <p class="text-teal font-medium text-sm">MDS - Endodontist</p>
+            <p class="text-text-secondary text-xs sm:text-sm mt-1 line-clamp-2 sm:line-clamp-none">Post-graduation in Conservative Dentistry and Endodontics. Specializes in painless root canal procedures with utmost care.</p>
           </div>
         </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== SPECIALIZATIONS INFO ========== -->
+<section class="section bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-8 md:mb-12">
+      <span class="inline-block px-3 py-1 bg-teal-light text-teal text-sm font-semibold rounded-full mb-4">
+        Our Expertise
+      </span>
+      <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-navy mb-3">Complete Dental Care Under One Roof</h2>
+      <p class="text-text-secondary max-w-xl mx-auto">Whatever your dental needs, we have a specialist ready to help</p>
+    </div>
+
+    <!-- Specialization Cards -->
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4">
+      <div class="bg-teal-light rounded-xl p-4 text-center">
+        <div class="w-10 h-10 md:w-12 md:h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-2 shadow-sm">
+          <svg class="w-5 h-5 md:w-6 md:h-6 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+          </svg>
+        </div>
+        <p class="font-semibold text-navy text-xs md:text-sm">Root Canal</p>
+      </div>
+
+      <div class="bg-soft-blue rounded-xl p-4 text-center">
+        <div class="w-10 h-10 md:w-12 md:h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-2 shadow-sm">
+          <svg class="w-5 h-5 md:w-6 md:h-6 text-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+        </div>
+        <p class="font-semibold text-navy text-xs md:text-sm">Oral Surgery</p>
+      </div>
+
+      <div class="bg-soft-green rounded-xl p-4 text-center">
+        <div class="w-10 h-10 md:w-12 md:h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-2 shadow-sm">
+          <svg class="w-5 h-5 md:w-6 md:h-6 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+          </svg>
+        </div>
+        <p class="font-semibold text-navy text-xs md:text-sm">Implants</p>
+      </div>
+
+      <div class="bg-cream rounded-xl p-4 text-center">
+        <div class="w-10 h-10 md:w-12 md:h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-2 shadow-sm">
+          <svg class="w-5 h-5 md:w-6 md:h-6 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <p class="font-semibold text-navy text-xs md:text-sm">Braces</p>
+      </div>
+
+      <div class="bg-soft-blue rounded-xl p-4 text-center">
+        <div class="w-10 h-10 md:w-12 md:h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-2 shadow-sm">
+          <svg class="w-5 h-5 md:w-6 md:h-6 text-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+          </svg>
+        </div>
+        <p class="font-semibold text-navy text-xs md:text-sm">Gum Care</p>
+      </div>
+
+      <div class="bg-rose-50 rounded-xl p-4 text-center">
+        <div class="w-10 h-10 md:w-12 md:h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-2 shadow-sm">
+          <svg class="w-5 h-5 md:w-6 md:h-6 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+          </svg>
+        </div>
+        <p class="font-semibold text-navy text-xs md:text-sm">Crowns</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WHY CHOOSE OUR TEAM ========== -->
+<section class="section bg-teal-light">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-8 md:mb-12">
+      <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-navy mb-3">Why Our Team Stands Out</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+      <div class="bg-white rounded-xl p-5 md:p-6 text-center">
+        <div class="w-12 h-12 md:w-14 md:h-14 bg-teal/10 rounded-full flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6 md:w-7 md:h-7 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-navy mb-2 text-sm md:text-base">Highly Qualified</h3>
+        <p class="text-text-secondary text-xs md:text-sm">All doctors hold MDS degrees with specialized training</p>
+      </div>
+
+      <div class="bg-white rounded-xl p-5 md:p-6 text-center">
+        <div class="w-12 h-12 md:w-14 md:h-14 bg-teal/10 rounded-full flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6 md:w-7 md:h-7 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-navy mb-2 text-sm md:text-base">Patient-Centered</h3>
+        <p class="text-text-secondary text-xs md:text-sm">We listen, explain, and put your comfort first</p>
+      </div>
+
+      <div class="bg-white rounded-xl p-5 md:p-6 text-center">
+        <div class="w-12 h-12 md:w-14 md:h-14 bg-teal/10 rounded-full flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6 md:w-7 md:h-7 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-navy mb-2 text-sm md:text-base">Modern Techniques</h3>
+        <p class="text-text-secondary text-xs md:text-sm">Latest technology for painless, efficient treatments</p>
+      </div>
+
+      <div class="bg-white rounded-xl p-5 md:p-6 text-center">
+        <div class="w-12 h-12 md:w-14 md:h-14 bg-teal/10 rounded-full flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6 md:w-7 md:h-7 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-navy mb-2 text-sm md:text-base">Gentle Approach</h3>
+        <p class="text-text-secondary text-xs md:text-sm">Known for our gentle touch and calming care</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ========== CTA SECTION ========== -->
-<section class="py-20 bg-navy relative overflow-hidden">
+<section class="py-12 md:py-20 bg-navy relative overflow-hidden">
   <div class="absolute inset-0 opacity-10">
-    <div class="absolute top-0 right-0 w-96 h-96 bg-accent rounded-full blur-3xl"></div>
-    <div class="absolute bottom-0 left-0 w-80 h-80 bg-white rounded-full blur-3xl"></div>
+    <div class="absolute top-0 right-0 w-64 md:w-96 h-64 md:h-96 bg-teal rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-48 md:w-80 h-48 md:h-80 bg-white rounded-full blur-3xl"></div>
   </div>
 
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-    <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 scroll-animate" style="color: #ffffff;">
+    <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4 md:mb-6">
       Ready to Meet Our Team?
     </h2>
-    <p class="text-lg text-gray-300 mb-10 max-w-2xl mx-auto scroll-animate" style="animation-delay: 0.1s;">
-      Book an appointment with our specialists today and experience expert dental care.
+    <p class="text-base md:text-lg text-gray-300 mb-6 md:mb-8 max-w-2xl mx-auto">
+      Book an appointment with the specialist who can best help with your dental needs. We are here to give you the smile you deserve.
     </p>
 
-    <div class="flex flex-col sm:flex-row gap-4 justify-center scroll-animate" style="animation-delay: 0.2s;">
-      <a href="/book" class="btn btn-primary px-8 py-4 text-lg">
-        Book Appointment
-      </a>
-      <a href="https://wa.me/919150446837?text=Hi%20MMDC%2C%20I%20would%20like%20to%20book%20an%20appointment"
-         target="_blank"
-         class="btn btn-whatsapp px-8 py-4 text-lg">
-        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-        </svg>
-        WhatsApp Us
-      </a>
+    <div class="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
+      <%= render 'shared/whatsapp_button', size: :lg, text: "WhatsApp to Book", class: "w-full sm:w-auto px-6 md:px-8" %>
+      <%= render 'shared/call_button', size: :lg, text: "Call +91 915 044 6837", style: :white, class: "w-full sm:w-auto px-6 md:px-8" %>
     </div>
+
+    <p class="mt-6 text-gray-400 text-sm">
+      Open Mon-Sat: 9AM-1PM & 5PM-9PM
+    </p>
   </div>
 </section>

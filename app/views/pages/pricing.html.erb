@@ -1,0 +1,431 @@
+<%# Dental Treatment Cost Guide - MMDC - SEO Landing Page %>
+
+<% content_for :title do %>
+  Dental Treatment Cost in Chennai 2025 | Price List | MMDC Pallikaranai
+<% end %>
+
+<% content_for :description do %>
+  Complete dental treatment cost guide for Chennai. Root canal ₹3000-10000, implants ₹25000-50000, braces ₹25000-60000. Transparent pricing at MMDC Pallikaranai. No hidden charges!
+<% end %>
+
+<%# Breadcrumb Schema %>
+<% content_for :head do %>
+  <%= render 'shared/schema_breadcrumb', breadcrumbs: [
+    { name: 'Home', url: '/' },
+    { name: 'Dental Treatment Cost' }
+  ] %>
+
+  <%# FAQPage Schema for Rich Snippets %>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does a root canal cost in Chennai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Root canal treatment in Chennai typically costs between ₹3,000 to ₹10,000 depending on the tooth. Front teeth (single canal) cost ₹3,000-5,000, while molars (3-4 canals) cost ₹5,000-10,000. At MMDC Pallikaranai, we offer competitive pricing with no hidden charges."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the cost of dental implants in Chennai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Dental implant cost in Chennai ranges from ₹25,000 to ₹50,000 for a single tooth implant (including crown). All-on-4 full arch implants cost ₹2-4 lakhs. Prices vary based on implant brand and whether bone grafting is needed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much do braces cost in Chennai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Braces cost in Chennai: Metal braces ₹25,000-45,000, ceramic braces ₹35,000-60,000, and clear aligners ₹60,000-2,50,000. The price includes the full treatment duration (typically 12-24 months) and retainers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is dental treatment expensive in Chennai?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Chennai offers affordable dental care compared to Western countries. A consultation costs ₹0-500, cleaning ₹800-1500, and fillings ₹800-2000. Quality clinics like MMDC offer transparent pricing without compromising on care quality."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does MMDC offer payment plans for dental treatment?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, MMDC offers flexible payment options for major treatments like implants, braces, and smile makeovers. We accept cash, cards, UPI, and can discuss EMI options for eligible treatments. Contact us to learn more."
+        }
+      }
+    ]
+  }
+  </script>
+<% end %>
+
+<!-- ========== HERO SECTION ========== -->
+<section class="bg-gradient-to-b from-soft-blue via-warm-white to-white pt-24 pb-8 sm:pt-32 sm:pb-12 lg:pt-36 lg:pb-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Breadcrumb -->
+    <nav class="mb-4 sm:mb-6" aria-label="Breadcrumb">
+      <ol class="flex items-center gap-1.5 text-xs sm:text-sm text-text-secondary">
+        <li><a href="<%= root_path %>" class="hover:text-teal transition-colors">Home</a></li>
+        <li>/</li>
+        <li class="text-navy font-medium">Dental Treatment Cost</li>
+      </ol>
+    </nav>
+
+    <div class="text-center max-w-3xl mx-auto">
+      <!-- Trust Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-full shadow-sm text-sm font-medium mb-4">
+        <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+        </svg>
+        <span class="text-navy">Transparent Pricing - No Hidden Charges</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-navy mb-4 leading-tight">
+        Dental Treatment Cost in Chennai
+      </h1>
+
+      <p class="text-base sm:text-lg text-text-secondary mb-6 max-w-2xl mx-auto">
+        Complete pricing guide for dental treatments at MMDC Pallikaranai. Quality care at honest prices. Updated for 2025.
+      </p>
+
+      <!-- Quick Stats -->
+      <div class="flex flex-wrap justify-center gap-4 sm:gap-8 mb-8">
+        <div class="text-center">
+          <div class="text-2xl sm:text-3xl font-bold text-teal">₹500</div>
+          <div class="text-xs sm:text-sm text-text-muted">Consultation from</div>
+        </div>
+        <div class="text-center">
+          <div class="text-2xl sm:text-3xl font-bold text-teal">₹3,000</div>
+          <div class="text-xs sm:text-sm text-text-muted">Root Canal from</div>
+        </div>
+        <div class="text-center">
+          <div class="text-2xl sm:text-3xl font-bold text-teal">₹25,000</div>
+          <div class="text-xs sm:text-sm text-text-muted">Implants from</div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <a href="https://wa.me/919150446837?text=Hi%20MMDC%2C%20I%20would%20like%20to%20know%20the%20exact%20cost%20for%20my%20dental%20treatment"
+         target="_blank"
+         class="inline-flex items-center gap-2 px-6 py-3 bg-whatsapp text-white font-semibold rounded-xl hover:opacity-90 transition-all">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Get Exact Quote for Your Treatment
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== IMPORTANT DISCLAIMER ========== -->
+<section class="py-4 bg-yellow-50 border-y border-yellow-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-start gap-3 text-sm">
+      <svg class="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+      <p class="text-yellow-800">
+        <strong>Note:</strong> These are estimated price ranges. Actual costs depend on your specific condition, treatment complexity, and materials used. For an accurate quote, please visit us for a consultation or WhatsApp us with your dental X-rays.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PRICING TABLES ========== -->
+<section class="py-10 sm:py-16 bg-warm-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="text-center mb-10">
+      <h2 class="text-2xl sm:text-3xl font-bold text-navy mb-3">
+        Treatment-wise Cost Breakdown
+      </h2>
+      <p class="text-text-secondary max-w-2xl mx-auto">
+        Click on any category to see detailed pricing. All prices are in Indian Rupees (INR).
+      </p>
+    </div>
+
+    <!-- Pricing Cards -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% @treatments.each do |treatment| %>
+        <div class="bg-white rounded-2xl shadow-card overflow-hidden hover:shadow-medium transition-shadow">
+          <!-- Header -->
+          <div class="p-5 border-b border-gray-100">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 bg-soft-blue rounded-xl flex items-center justify-center">
+                <img src="<%= asset_path("icons/#{treatment[:icon]}") %>"
+                     alt="<%= treatment[:category] %>"
+                     class="w-7 h-7 object-contain">
+              </div>
+              <h3 class="font-bold text-navy text-lg"><%= treatment[:category] %></h3>
+            </div>
+          </div>
+
+          <!-- Price List -->
+          <div class="p-5">
+            <ul class="space-y-3">
+              <% treatment[:items].each do |item| %>
+                <li class="flex justify-between items-start gap-2">
+                  <div class="flex-1">
+                    <p class="text-navy font-medium text-sm"><%= item[:name] %></p>
+                    <p class="text-text-muted text-xs"><%= item[:note] %></p>
+                  </div>
+                  <span class="text-teal font-bold text-sm whitespace-nowrap"><%= item[:range] %></span>
+                </li>
+              <% end %>
+            </ul>
+          </div>
+
+          <!-- Footer CTA -->
+          <div class="px-5 pb-5">
+            <a href="https://wa.me/919150446837?text=Hi%20MMDC%2C%20I%20need%20a%20quote%20for%20<%= CGI.escape(treatment[:category]) %>"
+               target="_blank"
+               class="block w-full py-2.5 text-center text-teal font-semibold text-sm border-2 border-teal rounded-xl hover:bg-teal hover:text-white transition-colors">
+              Get Exact Quote
+            </a>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WHY PRICES VARY ========== -->
+<section class="py-10 sm:py-16 bg-white">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-8">
+      <h2 class="text-2xl sm:text-3xl font-bold text-navy mb-3">
+        Why Do Dental Prices Vary?
+      </h2>
+      <p class="text-text-secondary">
+        Understanding the factors that affect dental treatment costs
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-6">
+      <div class="bg-soft-blue rounded-2xl p-6">
+        <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-navy mb-2">Material Quality</h3>
+        <p class="text-text-secondary text-sm">Premium materials like zirconia crowns or European implant brands cost more but offer better durability and aesthetics.</p>
+      </div>
+
+      <div class="bg-soft-blue rounded-2xl p-6">
+        <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-navy mb-2">Treatment Complexity</h3>
+        <p class="text-text-secondary text-sm">A simple extraction costs less than a surgical one. A molar root canal (3-4 canals) costs more than a front tooth (1 canal).</p>
+      </div>
+
+      <div class="bg-soft-blue rounded-2xl p-6">
+        <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-navy mb-2">Specialist Expertise</h3>
+        <p class="text-text-secondary text-sm">Treatment by a specialist (endodontist, orthodontist) may cost more than a general dentist, but often delivers better outcomes.</p>
+      </div>
+
+      <div class="bg-soft-blue rounded-2xl p-6">
+        <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-navy mb-2">Clinic Infrastructure</h3>
+        <p class="text-text-secondary text-sm">Modern equipment like digital X-rays, rotary endodontics, and lasers improve treatment quality but add to costs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MMDC VALUE PROPOSITION ========== -->
+<section class="py-10 sm:py-16 bg-navy text-white">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-2xl sm:text-3xl font-bold mb-6">
+      Why Choose MMDC for Affordable Quality Dental Care?
+    </h2>
+
+    <div class="grid sm:grid-cols-3 gap-6 mb-8">
+      <div class="p-4">
+        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h3 class="font-bold mb-2">Transparent Pricing</h3>
+        <p class="text-gray-300 text-sm">No hidden charges. We explain all costs upfront before any treatment begins.</p>
+      </div>
+
+      <div class="p-4">
+        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h3 class="font-bold mb-2">No Over-treatment</h3>
+        <p class="text-gray-300 text-sm">We recommend only necessary treatments. Honest diagnosis, honest pricing.</p>
+      </div>
+
+      <div class="p-4">
+        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+          </svg>
+        </div>
+        <h3 class="font-bold mb-2">Flexible Payment</h3>
+        <p class="text-gray-300 text-sm">Cash, cards, UPI accepted. EMI options available for major treatments.</p>
+      </div>
+    </div>
+
+    <a href="https://wa.me/919150446837?text=Hi%20MMDC%2C%20I%20would%20like%20to%20book%20a%20consultation"
+       target="_blank"
+       class="inline-flex items-center gap-2 px-8 py-4 bg-whatsapp text-white font-semibold rounded-xl hover:opacity-90 transition-all">
+      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Book Free Consultation
+    </a>
+  </div>
+</section>
+
+<!-- ========== FAQ SECTION ========== -->
+<section class="py-10 sm:py-16 bg-warm-white">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-8">
+      <h2 class="text-2xl sm:text-3xl font-bold text-navy mb-3">
+        Frequently Asked Questions About Dental Costs
+      </h2>
+    </div>
+
+    <div class="space-y-4" data-controller="faq-accordion">
+      <!-- FAQ 1 -->
+      <div class="bg-white rounded-xl shadow-sm overflow-hidden" data-faq-accordion-target="item">
+        <button class="w-full p-5 flex items-start justify-between text-left" data-action="click->faq-accordion#toggle">
+          <span class="font-semibold text-navy pr-4">How much does a root canal cost in Chennai?</span>
+          <svg class="w-5 h-5 text-teal flex-shrink-0 transform transition-transform" data-faq-accordion-target="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="hidden px-5 pb-5" data-faq-accordion-target="content">
+          <p class="text-text-secondary">Root canal treatment in Chennai typically costs between ₹3,000 to ₹10,000 depending on the tooth. Front teeth (single canal) cost ₹3,000-5,000, while molars (3-4 canals) cost ₹5,000-10,000. At MMDC, we use advanced rotary endodontics for precise, painless treatment. <a href="<%= service_path('root-canal') %>" class="text-teal hover:underline">Learn more about root canal treatment</a>.</p>
+        </div>
+      </div>
+
+      <!-- FAQ 2 -->
+      <div class="bg-white rounded-xl shadow-sm overflow-hidden" data-faq-accordion-target="item">
+        <button class="w-full p-5 flex items-start justify-between text-left" data-action="click->faq-accordion#toggle">
+          <span class="font-semibold text-navy pr-4">What is the cost of dental implants in Chennai?</span>
+          <svg class="w-5 h-5 text-teal flex-shrink-0 transform transition-transform" data-faq-accordion-target="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="hidden px-5 pb-5" data-faq-accordion-target="content">
+          <p class="text-text-secondary">Dental implant cost in Chennai ranges from ₹25,000 to ₹50,000 for a single tooth implant (including the crown). All-on-4 full arch implants cost ₹2-4 lakhs. Prices vary based on implant brand and whether bone grafting is needed. <a href="<%= service_path('dental-implants') %>" class="text-teal hover:underline">Learn more about dental implants</a>.</p>
+        </div>
+      </div>
+
+      <!-- FAQ 3 -->
+      <div class="bg-white rounded-xl shadow-sm overflow-hidden" data-faq-accordion-target="item">
+        <button class="w-full p-5 flex items-start justify-between text-left" data-action="click->faq-accordion#toggle">
+          <span class="font-semibold text-navy pr-4">How much do braces cost in Chennai?</span>
+          <svg class="w-5 h-5 text-teal flex-shrink-0 transform transition-transform" data-faq-accordion-target="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="hidden px-5 pb-5" data-faq-accordion-target="content">
+          <p class="text-text-secondary">Braces cost in Chennai: Metal braces ₹25,000-45,000, ceramic braces ₹35,000-60,000, and clear aligners ₹60,000-2,50,000. The price includes the full treatment duration (typically 12-24 months) and retainers. <a href="<%= service_path('orthodontics') %>" class="text-teal hover:underline">Learn more about orthodontic options</a>.</p>
+        </div>
+      </div>
+
+      <!-- FAQ 4 -->
+      <div class="bg-white rounded-xl shadow-sm overflow-hidden" data-faq-accordion-target="item">
+        <button class="w-full p-5 flex items-start justify-between text-left" data-action="click->faq-accordion#toggle">
+          <span class="font-semibold text-navy pr-4">Is dental treatment expensive in Chennai?</span>
+          <svg class="w-5 h-5 text-teal flex-shrink-0 transform transition-transform" data-faq-accordion-target="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="hidden px-5 pb-5" data-faq-accordion-target="content">
+          <p class="text-text-secondary">Chennai offers affordable dental care compared to Western countries and even metro cities like Mumbai or Delhi. A consultation costs ₹0-500, cleaning ₹800-1500, and fillings ₹800-2000. Quality clinics like MMDC offer transparent pricing without compromising on care quality.</p>
+        </div>
+      </div>
+
+      <!-- FAQ 5 -->
+      <div class="bg-white rounded-xl shadow-sm overflow-hidden" data-faq-accordion-target="item">
+        <button class="w-full p-5 flex items-start justify-between text-left" data-action="click->faq-accordion#toggle">
+          <span class="font-semibold text-navy pr-4">Does MMDC offer payment plans for dental treatment?</span>
+          <svg class="w-5 h-5 text-teal flex-shrink-0 transform transition-transform" data-faq-accordion-target="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="hidden px-5 pb-5" data-faq-accordion-target="content">
+          <p class="text-text-secondary">Yes, MMDC offers flexible payment options for major treatments like implants, braces, and smile makeovers. We accept cash, cards (Visa, Mastercard), UPI (Google Pay, PhonePe), and can discuss EMI options for eligible treatments. <a href="<%= contact_path %>" class="text-teal hover:underline">Contact us</a> to learn more.</p>
+        </div>
+      </div>
+
+      <!-- FAQ 6 -->
+      <div class="bg-white rounded-xl shadow-sm overflow-hidden" data-faq-accordion-target="item">
+        <button class="w-full p-5 flex items-start justify-between text-left" data-action="click->faq-accordion#toggle">
+          <span class="font-semibold text-navy pr-4">Why should I choose MMDC over cheaper clinics?</span>
+          <svg class="w-5 h-5 text-teal flex-shrink-0 transform transition-transform" data-faq-accordion-target="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </button>
+        <div class="hidden px-5 pb-5" data-faq-accordion-target="content">
+          <p class="text-text-secondary">At MMDC, you get: (1) Specialist dentists for each treatment, not just general dentists, (2) Modern equipment like digital X-rays and rotary endodontics, (3) Quality materials that last longer, (4) No over-treatment - we only recommend what you truly need, (5) Transparent pricing with no hidden charges. Poor-quality dental work often needs to be redone, costing more in the long run.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BOTTOM CTA ========== -->
+<section class="py-10 sm:py-16 bg-gradient-to-br from-teal to-teal-dark text-white">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h2 class="text-2xl sm:text-3xl font-bold mb-4">
+      Get Your Personalized Treatment Quote
+    </h2>
+    <p class="text-white/80 mb-8 max-w-xl mx-auto">
+      Every smile is unique. Contact us with your dental concerns and we will provide an accurate, no-obligation quote tailored to your needs.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <%= render 'shared/whatsapp_button', size: :lg, text: "WhatsApp for Quote", message: "Hi MMDC, I need a quote for dental treatment", class: "px-8 shadow-lg" %>
+      <%= render 'shared/call_button', size: :lg, text: "Call +91 915 044 6837", class: "px-8 bg-white/10 text-white hover:bg-white/20 border border-white/30" %>
+    </div>
+
+    <p class="text-white/60 text-sm mt-6">
+      Mon-Sat: 9AM-1PM, 5PM-9PM | Walk-ins Welcome
+    </p>
+  </div>
+</section>
+
+<!-- ========== RELATED SERVICES ========== -->
+<section class="py-10 sm:py-12 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-xl font-bold text-navy mb-6 text-center">Explore Our Services</h2>
+    <div class="flex flex-wrap justify-center gap-3">
+      <a href="<%= service_path('root-canal') %>" class="px-4 py-2 bg-soft-blue text-navy rounded-full text-sm font-medium hover:bg-teal hover:text-white transition-colors">Root Canal</a>
+      <a href="<%= service_path('dental-implants') %>" class="px-4 py-2 bg-soft-blue text-navy rounded-full text-sm font-medium hover:bg-teal hover:text-white transition-colors">Dental Implants</a>
+      <a href="<%= service_path('orthodontics') %>" class="px-4 py-2 bg-soft-blue text-navy rounded-full text-sm font-medium hover:bg-teal hover:text-white transition-colors">Braces & Aligners</a>
+      <a href="<%= service_path('cosmetic-dentistry') %>" class="px-4 py-2 bg-soft-blue text-navy rounded-full text-sm font-medium hover:bg-teal hover:text-white transition-colors">Teeth Whitening</a>
+      <a href="<%= service_path('pediatric-dentistry') %>" class="px-4 py-2 bg-soft-blue text-navy rounded-full text-sm font-medium hover:bg-teal hover:text-white transition-colors">Kids Dentistry</a>
+      <a href="<%= service_path('periodontics') %>" class="px-4 py-2 bg-soft-blue text-navy rounded-full text-sm font-medium hover:bg-teal hover:text-white transition-colors">Gum Treatment</a>
+      <a href="<%= services_path %>" class="px-4 py-2 bg-navy text-white rounded-full text-sm font-medium hover:bg-navy-dark transition-colors">View All Services</a>
+    </div>
+  </div>
+</section>

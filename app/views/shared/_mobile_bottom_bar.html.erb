@@ -1,0 +1,24 @@
+<!-- Mobile Bottom Bar - Fixed at bottom, visible only on mobile -->
+<!-- Provides quick access to WhatsApp, Call, and Book actions -->
+<div class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 shadow-lg z-50 md:hidden safe-area-bottom">
+  <div class="flex items-center gap-2 p-3">
+    <!-- WhatsApp Button -->
+    <%= render 'shared/whatsapp_button', variant: :mobile_bar %>
+
+    <!-- Call Button -->
+    <%= render 'shared/call_button', variant: :mobile_bar %>
+
+    <!-- Book Appointment Button -->
+    <a href="/book"
+       class="flex-1 flex flex-col items-center justify-center gap-1 py-2 bg-navy text-white rounded-xl active:bg-navy-dark transition-colors"
+       aria-label="Book an appointment">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+      </svg>
+      <span class="text-xs font-medium">Book</span>
+    </a>
+  </div>
+</div>
+
+<!-- Spacer for mobile bottom bar -->
+<div class="h-20 md:hidden"></div>
